@@ -4,12 +4,10 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
-using System.Threading.Tasks;
 using Zep.Core.Indexing;
 using Zep.Editor.Bridge.Indexing;
 using Zep.Editor.Bridge.FileOperations;
 using Zep.Editor.UI;
-using Zep.Editor.UI.AssetsArea.MaterialThumbnails;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -531,25 +529,6 @@ namespace Zep.Editor.Tests.UI
                 if (Directory.Exists(_root)) Directory.Delete(_root);
                 Directory.Move(original, _root);
                 Directory.Delete(outside, recursive: true);
-            }
-        }
-
-        [Test]
-        public void StoppedThumbnailWriter_DoesNotRecreateDeletedDirectoriesFromAQueuedJob()
-        {
-            var stopped = typeof(MaterialThumbnailDiskStore).GetField("_writesStopped", BindingFlags.NonPublic | BindingFlags.Static);
-            var before = stopped.GetValue(null);
-            try
-            {
-                MaterialThumbnailDiskStore.StopWritesForPackageRemoval();
-                var path = Path.Combine(_root, "removed/thumb.bct");
-                var record = new MaterialThumbnailDiskStore.Record("hash", Array.Empty<string>(), Array.Empty<string>(), 1, 1, new byte[4]);
-                Task.Run(() => MaterialThumbnailDiskStore.Write(path, record)).GetAwaiter().GetResult();
-                Assert.That(Directory.Exists(Path.GetDirectoryName(path)), Is.False);
-            }
-            finally
-            {
-                stopped.SetValue(null, before);
             }
         }
 

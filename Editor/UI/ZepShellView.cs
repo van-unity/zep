@@ -230,11 +230,6 @@ namespace Zep.Editor.UI
             // on a 36k-record project) with no visible change.
             Bind();
             _iconRepository.PreviewsReady += OnIconPreviewsReady;
-            // Material thumbnails share the icon repository's delivery path:
-            // both events mean "an assets-view icon texture changed, rebind
-            // visible rows". The provider is a domain-shared static, so the
-            // subscription is per-attach like PreviewsReady, not per-window.
-            AssetsArea.MaterialThumbnails.MaterialThumbnailProvider.ThumbnailsReady += OnMaterialThumbnailsReady;
             SubscribeToRegistryThemes();
             if (_commandHandler != null)
             {
@@ -279,7 +274,6 @@ namespace Zep.Editor.UI
             _splitWorkspace?.CancelDividerDrags();
             Unbind();
             _iconRepository.PreviewsReady -= OnIconPreviewsReady;
-            AssetsArea.MaterialThumbnails.MaterialThumbnailProvider.ThumbnailsReady -= OnMaterialThumbnailsReady;
             if (_commandHandler != null)
             {
                 _commandHandler.AssetCatalogChanged -= OnAssetCatalogChanged;
@@ -445,8 +439,7 @@ namespace Zep.Editor.UI
                 _themeSwitcher.SetTheme(targetThemeId, persistPreference: fellBack);
         }
 
-        // Fired by the icon repository when an async asset preview lands and
-        // by the material-thumbnail provider when a custom thumb lands.
+        // Fired by the icon repository when an async asset preview lands.
         // Rebind the already-constructed list / grid items in place so their
         // icons swap without the visual churn of a full list Rebuild().
         // Coalesced through EditorApplication.delayCall — NOT the panel
@@ -459,15 +452,8 @@ namespace Zep.Editor.UI
         // The paths whose icon changed since the queued refresh was armed.
         // Accumulated because several raises can coalesce into one delayCall.
         private readonly List<string> _pendingIconRefreshPaths = new List<string>();
-        // The material-thumbnail provider does not report which materials
-        // finished, so its raise degrades the batch to "rebind everything".
+        // A raise that names no paths degrades the batch to "rebind everything".
         private bool _iconRefreshAllPaths;
-
-        private void OnMaterialThumbnailsReady()
-        {
-            _iconRefreshAllPaths = true;
-            QueueIconRefresh();
-        }
 
         private void OnIconPreviewsReady(IReadOnlyList<string> appliedPaths)
         {

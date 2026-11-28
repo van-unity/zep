@@ -10,7 +10,6 @@ using Zep.Editor.Bridge;
 using Zep.Editor.Bridge.FileOperations;
 using Zep.Editor.Bridge.Indexing;
 using Zep.Editor.Bridge.Theming;
-using Zep.Editor.UI.AssetsArea.MaterialThumbnails;
 using UnityEditor;
 using UnityEditor.PackageManager;
 using UnityEditor.PackageManager.Requests;
@@ -316,8 +315,6 @@ namespace Zep.Editor.UI
             {
                 window.Close();
             }
-            MaterialThumbnailProvider.Shutdown();
-            MaterialThumbnailDiskStore.StopWritesForPackageRemoval();
             PersistentAssetIndexCache.StopWritesForPackageRemoval();
             ZepControllerHost.StopForPackageRemoval();
             ZepPerfLog.StopFileLoggingForPackageRemoval();

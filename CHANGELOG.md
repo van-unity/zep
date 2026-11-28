@@ -6,6 +6,10 @@ The package follows semantic versioning. Versions below `1.0.0` are previews and
 
 ## [Unreleased]
 
+### Removed
+
+- Removed Zep's own material thumbnails from the list and grid. Materials now show Unity's standard preview, the same one Unity's Project window and Quick Look show. Thumbnails that earlier versions cached under `Library/com.van-unity.zep/thumbs` are no longer used and can be deleted.
+
 ## [0.3.0] - 2026-11-26
 
 ### Changed

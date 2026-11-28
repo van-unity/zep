@@ -10,7 +10,6 @@ using Zep.Core.State;
 using Zep.Editor.Bridge.Theming;
 using Zep.Editor.TestInfrastructure;
 using Zep.Editor.UI.AssetsArea;
-using Zep.Editor.UI.AssetsArea.MaterialThumbnails;
 using Zep.Editor.UI.AssetsArea.Substrate;
 using Zep.Editor.UI.ContextMenu;
 using Zep.Editor.UI.Sidebar;
@@ -3515,7 +3514,6 @@ namespace Zep.Editor.UI.Tests
                 Assert.That(CountSubscriptions(rig.Controller, "AssetCatalogChanged", shell), Is.EqualTo(attached ? 1 : 0));
                 Assert.That(CountSubscriptions(rig.Controller, "AssetFrameRequested", shell), Is.EqualTo(attached ? 1 : 0));
                 Assert.That(CountSubscriptions(icons, "PreviewsReady", shell), Is.EqualTo(attached ? 1 : 0));
-                Assert.That(CountSubscriptions(typeof(MaterialThumbnailProvider), "ThumbnailsReady", shell), Is.EqualTo(attached ? 1 : 0));
 
                 shell.Teardown();
                 shell.Teardown();
@@ -3524,7 +3522,6 @@ namespace Zep.Editor.UI.Tests
                 Assert.That(CountSubscriptions(rig.Controller, "AssetCatalogChanged", shell), Is.Zero);
                 Assert.That(CountSubscriptions(rig.Controller, "AssetFrameRequested", shell), Is.Zero);
                 Assert.That(CountSubscriptions(icons, "PreviewsReady", shell), Is.Zero);
-                Assert.That(CountSubscriptions(typeof(MaterialThumbnailProvider), "ThumbnailsReady", shell), Is.Zero);
 
                 var status = shell.Q<Label>("zep-status-label");
                 var retiredStatus = status.text;

@@ -103,7 +103,7 @@ scroll, and search-at-scale.
 | A folder with 5,000 flat files | Virtualization, marquee, select-all. |
 | A `.fbx` model with sub-meshes/animations, a multi-sprite `.png` (sliced), an `AnimatorController`, a `SpriteAtlas` | Sub-asset expansion. |
 | A prefab **variant** and its base prefab | Quick Look "Original Prefab", context menu. |
-| Materials on Built-in, URP, **and** HDRP (whichever pipelines you can install) | Material thumbnails. |
+| Materials on Built-in, URP, **and** HDRP (whichever pipelines you can install) | Material previews. |
 | A `.unitypackage` file **outside** the project | External drop / interactive import. |
 | A broken/missing-script `ScriptableObject`, a corrupted `.png` | Error paths. |
 | An asset with a Unity **label** and a Zep **tag** on the same file, and a **folder** with both | `l:` vs `tag:` separation. |
@@ -771,22 +771,15 @@ unzip -l ~/Desktop/Archive.zip && unzip -t ~/Desktop/Archive.zip
 
 ---
 
-## 26. Material thumbnails — MAT
+## 26. Material previews — MAT
+
+Zep has no material thumbnails of its own; materials use Unity's standard preview.
 
 | ID | P | Test case | Expected result |
 | --- | --- | --- | --- |
-| MAT-01 | P0 | Grid view of a folder of materials, Built-in pipeline. | UE-style sphere thumbnails render, correctly lit, at every thumbnail size. |
-| MAT-02 | P0 | Same on **URP**. | Renders correctly. |
-| MAT-03 | P0 | Same on **HDRP**. | Renders correctly (or degrades to Unity's default preview with no error). |
-| MAT-04 | P0 | Scroll a folder of 500 materials up and down repeatedly. | Thumbnails resolve progressively; the LRU keeps memory bounded (§28); no exception. |
-| MAT-05 | P0 | Edit a material (change its albedo) in the Inspector. | The thumbnail updates without a manual refresh. |
-| MAT-06 | P1 | Restart Unity; scroll the same folder. | Thumbnails load from the disk store fast (no full re-render). |
-| MAT-07 | P1 | Delete the material thumbnail disk store, restart. | Rebuilds cleanly with no error. |
-| MAT-08 | P1 | A material with a **missing shader** / an error shader (Fixture C). | Falls back to a default icon with no console spam. |
-| MAT-09 | P1 | Material thumbnails in the **list** view. | Confirm the documented scope (assets-view only) — behaviour is consistent, not half-applied. |
-| MAT-10 | P1 | Enter/exit **Play Mode** with a material folder open. | Render rig does not leak scenes/cameras/render textures. Check the Hierarchy for stray `MaterialThumb*` objects — there must be none in the user's scene. |
-| MAT-11 | P1 | Check the scene Hierarchy and the Project for any `MaterialThumbSphere`, `MaterialThumbPlane`, `MaterialThumbEnvironment` leftovers. | None visible to the user, ever. |
-| MAT-12 | P2 | Visual look tuning sign-off: compare against Unity's built-in material preview. | Product owner signs off on the look. |
+| MAT-01 | P0 | Grid and list view of a folder of materials, on each installed pipeline (Built-in, URP, HDRP). | Each material shows Unity's standard preview, the same one Unity's Project window and Quick Look show. No error in the Console. |
+| MAT-02 | P1 | A material with a **missing shader** / an error shader (Fixture C). | Falls back to a default icon with no console spam. |
+| MAT-03 | P1 | Open a project whose `Library/com.van-unity.zep/thumbs` folder was filled by an earlier version. | The folder is ignored: no error, and nothing new is written to it. |
 
 ---
 
@@ -817,7 +810,7 @@ Run on **Fixture B** (≥ 20,000 assets). Capture numbers, not impressions.
 | PRF-02 | P0 | Warm start (cache present). Time from window open to first render. | Well under the cold time; target < 2 s. **Record.** |
 | PRF-03 | P0 | Type a 10-character query one key at a time; watch `$TMPDIR/ZepPerf.log`. | No per-keystroke full rebuild. Per-keystroke cost and allocation are near zero. **Record ms and KB per keystroke.** |
 | PRF-04 | P0 | Scroll a 5,000-item list from top to bottom continuously for 30 s. | Sustained smooth scrolling; no frame spikes; memory flat. |
-| PRF-05 | P0 | Same in grid view with thumbnails. | Same; thumbnail LRU keeps memory bounded. |
+| PRF-05 | P0 | Same in grid view with thumbnails. | Same; memory stays bounded. |
 | PRF-06 | P0 | Profile the panel **idle** for 60 s (Unity Profiler, Editor mode). | Near-zero per-frame allocation. No repeating GC spikes. **Record GC alloc/frame.** |
 | PRF-07 | P0 | Externally add 1,000 files to `Assets/` while the panel is open. | The **incremental** external-change path runs (not a full rebuild). Editor recovers quickly. **Record the time.** |
 | PRF-08 | P0 | Externally delete 1,000 files. | Same. |
@@ -982,7 +975,7 @@ recurred. Run every one on macOS **and** on Windows or Linux.
 | REG-19 | P1 | **Presentation-layer perf fixes (ghost-row type sweep per keystroke).** | §28 PRF-03. Per-keystroke allocation must be ~0. |
 | REG-20 | P1 | **Search field paints its own glyphs; selections survive the pointer.** | §10 SCH-56 and §9 SEL-16/17. |
 | REG-21 | P1 | **Top-bar redesign (SF icons, collapsing search, 24 px bar).** | §10 SCH-58, and a visual check of the whole top bar in every theme. |
-| REG-22 | P1 | **Material thumbnails.** | The whole of §26, plus the look-tuning sign-off (MAT-12). |
+| REG-22 | P1 | **Material thumbnail removal.** | The whole of §26. |
 | REG-23 | P1 | **Marquee index-math + begin-clamp + cancel restore.** | §7 GRD-04/05/06/07. |
 | REG-24 | P1 | **Keyboard conventions (mac verified; Win/Linux NOT).** | The whole of §31, especially PLT-04 (**AltGr**) and PLT-02/03. |
 | REG-25 | P1 | **USS refactor (29 → 12 sheets, 3 attached at root).** | §24 THM-18 plus a full visual eyeball of every screen in two themes. |

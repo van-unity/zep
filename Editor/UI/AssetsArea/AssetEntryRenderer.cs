@@ -111,28 +111,6 @@ namespace Zep.Editor.UI.AssetsArea
                 return ResolveGhostIcon(iconRepository, asset) ?? iconRepository.GetAssetIcon(null, null);
             }
 
-            // Custom material thumbnails are scoped to the assets view: this
-            // resolver is only called by the grid/list widgets, which makes it
-            // the scope boundary — the thumb must not enter the icon
-            // repository's shared cache (Quick Look reads that and keeps the
-            // stock look by design).
-            var materialThumb = MaterialThumbnails.MaterialThumbnailProvider.TryGet(
-                asset.Path, asset.TypeName, out var pendingCustomThumb);
-            if (materialThumb != null)
-            {
-                return materialThumb;
-            }
-
-            if (pendingCustomThumb)
-            {
-                // A custom thumb is rendering (or warm-loading): show the
-                // instant mini icon but keep the stock AssetPreview
-                // upgrade out of the repo's queue — it would load the
-                // material and its textures to render a sphere the swap
-                // will immediately replace.
-                return iconRepository.GetAssetIcon(asset.Path, asset.TypeName, allowPreviewUpgrade: false);
-            }
-
             return iconRepository.GetAssetIcon(asset.Path, asset.TypeName);
         }
 

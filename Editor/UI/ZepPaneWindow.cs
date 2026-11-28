@@ -11,7 +11,6 @@ using Zep.Editor.Bridge.FileOperations;
 using Zep.Editor.Bridge.Settings;
 using Zep.Editor.Bridge.Theming;
 using Zep.Editor.UI.AssetsArea;
-using Zep.Editor.UI.AssetsArea.MaterialThumbnails;
 using Zep.Editor.UI.AssetsArea.Substrate;
 using Zep.Editor.UI.ContextMenu;
 using UnityEditor;
@@ -241,7 +240,6 @@ namespace Zep.Editor.UI
             root.RegisterCallback<DragExitedEvent>(OnExternalDrag, TrickleDown.TrickleDown);
             _state.GlobalChanged += RefreshChrome;
             _icons.PreviewsReady += OnPreviewsReady;
-            MaterialThumbnailProvider.ThumbnailsReady += OnMaterialThumbnailsReady;
             _controller.AssetCatalogChanged += OnAssetCatalogChanged;
             _controller.AssetFrameRequested += OnAssetFrameRequested;
             RefreshChrome();
@@ -496,7 +494,6 @@ namespace Zep.Editor.UI
         private void OnGeometryChanged(GeometryChangedEvent evt) => _view?.ApplyResponsiveWidth(evt.newRect.width);
         private void ShowError(string message) => _toast?.Show(message, ZepToastKind.Error);
         private void OnPreviewsReady(IReadOnlyList<string> paths) => _view?.NotifyIconPreviewsReady(paths);
-        private void OnMaterialThumbnailsReady() => _view?.NotifyIconPreviewsReady(null);
         private void OnAssetFrameRequested(ZepPaneState pane, string path)
         {
             if (ReferenceEquals(pane, _pane)) _view?.PingPath(path);
@@ -579,7 +576,6 @@ namespace Zep.Editor.UI
                 _controller.AssetCatalogChanged -= OnAssetCatalogChanged;
                 _controller.AssetFrameRequested -= OnAssetFrameRequested;
             }
-            MaterialThumbnailProvider.ThumbnailsReady -= OnMaterialThumbnailsReady;
             if (_registry != null) _registry.ThemesChanged -= ApplyTheme;
             if (_icons != null) _icons.PreviewsReady -= OnPreviewsReady;
             _view?.Teardown();

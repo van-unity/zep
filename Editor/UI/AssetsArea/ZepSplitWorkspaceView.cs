@@ -347,7 +347,7 @@ namespace Zep.Editor.UI.AssetsArea
         }
 
         // A null batch means "which icons changed is unknown" — see
-        // ZepShellView.OnMaterialThumbnailsReady.
+        // ZepShellView.OnIconPreviewsReady.
         internal void NotifyIconPreviewsReady(IReadOnlyList<string> paths)
         {
             for (var i = 0; i < _slots.Count; i++)

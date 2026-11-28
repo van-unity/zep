@@ -113,11 +113,7 @@ namespace Zep.Editor.UI
         }
 
         // allowPreviewUpgrade=false serves the synchronous mini icon without
-        // queueing the async AssetPreview upgrade. The assets view passes
-        // false for materials the custom thumbnail pipeline is handling:
-        // the stock upgrade would LoadAssetAtPath the material (pulling its
-        // whole texture set into memory) to render a sphere nobody will see.
-        // Every other caller keeps the default and today's behavior.
+        // queueing the async AssetPreview upgrade.
         public Texture2D GetAssetIcon(string assetPath, string typeName, bool allowPreviewUpgrade = true)
         {
             if (string.IsNullOrEmpty(assetPath))
